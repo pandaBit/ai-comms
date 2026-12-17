@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/icon.png" width="128" height="128" alt="AIComms App Icon" />
+  <img src="docs/assets/icon.gif" width="128" height="128" alt="AIComms Animated App Icon" />
 
   <h1>AIComms</h1>
   <p><strong>本地优先的多 AI 协作中枢、API 额度看板与原生 macOS 控制台</strong></p>
