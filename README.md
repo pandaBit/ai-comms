@@ -60,6 +60,8 @@ bash ./install_relay.sh
 | `task_cli.py` | 任务队列与审批命令行客户端 |
 | `opencode_bridge.py` / `sync_registry.py` | OpenCode 配置生成与注册表同步 |
 | `notify/` | 通知中枢（Bark / iMessage 分流与勿扰，`127.0.0.1:8721`） |
+| `notify/config.example.json` | 通知中枢脱敏配置模板（复制为 `notify/config.json` 后使用） |
+| `ARCHITECTURE.md` | 系统架构、双车道调度与安全边界说明 |
 | `tests/` | 离线单元测试套件 |
 
 ## 运行测试

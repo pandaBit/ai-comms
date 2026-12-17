@@ -67,7 +67,7 @@ class TestStewardMemories(unittest.TestCase):
         self.assertEqual(len(stw.list_steward_memories(db_path=self.db_path)), 1)
 
         # Clear all
-        del_all = stw.delete_steward_memory(clear_all=True, db_path=self.db_path)
+        del_all = stw.delete_steward_memory(clear_all=True, scope="all", db_path=self.db_path)
         self.assertEqual(del_all["deleted"], 1)
         self.assertEqual(len(stw.list_steward_memories(db_path=self.db_path)), 0)
 
