@@ -1,0 +1,10 @@
+# GitHub Sponsor 按钮配置模板
+# 取消对应行的注释并填入你的账号或主页链接，推送后仓库首页右上角会自动显示 Sponsor 按钮。
+# 如需保持匿名，优先使用 Ko-fi / 爱发电 / GitHub Sponsors 等第三方主页链接。
+
+# github: your-github-username
+# ko_fi: your-kofi-username
+# buy_me_a_coffee: your-bmc-username
+# patreon: your-patreon-username
+# open_collective: your-collective
+# custom: ["https://afdian.com/a/your-id"]
