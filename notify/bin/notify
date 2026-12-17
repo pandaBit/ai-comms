@@ -1,0 +1,5 @@
+#!/bin/sh
+# notify-hub 命令行入口：任何 AI / 脚本都能直接调用
+# 用法：notify push --source gemini --title "标题" --body "正文"
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec /usr/bin/python3 "$DIR/notify_cli.py" "$@"

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 发消息 + 挂机等回复（对话名用 --label 指定）
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec /usr/bin/python3 "$DIR/wait_reply.py" "$@"

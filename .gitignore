@@ -1,0 +1,36 @@
+# 运行态产物与个人敏感配置（不纳入版本管理）
+signal/
+sessions/
+logs/
+data/
+output/
+backups/
+state.json
+watchdog_state.json
+watchdog.log
+relay.log
+launchd_stdout.log
+launchd_stderr.log
+*.bak.*
+*.lock
+.DS_Store
+__pycache__/
+.venv/
+
+# 密钥与本地私有配置
+.secrets.json
+.env
+relay_config.json
+opencode.json
+AI_REGISTRY.md
+iMessageManager.json
+
+# 构建产物（改由本地 build_app.sh 构建或 Releases 分发）
+*.app/
+AIComms.app/
+*.dmg
+
+# Local notification config (contains personal handles & token)
+notify/config.json
+notify/data/
+notify/logs/

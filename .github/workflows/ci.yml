@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate example config JSON
+        run: |
+          python3 -c "import json; json.load(open('relay_config.example.json', encoding='utf-8'))"
+
+      - name: Check shell script syntax
+        run: |
+          bash -n install_relay.sh reload_services.sh app/build_app.sh
+
+      - name: Compile Python modules
+        run: |
+          python3 -m py_compile ai_relay.py api_usage_store.py comms_api_server.py desktop_ui.py opencode_bridge.py task_cli.py task_engine.py task_scheduler.py task_store.py sync_registry.py
+
+      - name: Run offline unit tests
+        run: |
+          python3 -m unittest discover -s tests -v

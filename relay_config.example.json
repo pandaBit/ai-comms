@@ -1,0 +1,97 @@
+{
+  "version": "2.4",
+  "harness": {
+    "type": "opencode",
+    "enabled": true,
+    "mode": "build",
+    "workspace": "~",
+    "proxy_port": 8722
+  },
+  "global_budget": {
+    "daily_limit_cny": 50.0,
+    "monthly_limit_cny": 300.0,
+    "default_model_limit_cny": 50.0,
+    "default_stage_limit_cny": 20.0,
+    "warn_pct": 80,
+    "hard_stop_on_limit": true,
+    "notify_hub_port": 8721
+  },
+  "agents": {
+    "deepseek_chat": {
+      "display_name": "DeepSeek Chat",
+      "provider": "deepseek",
+      "transport": "openai_api",
+      "enabled": true,
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "price_in_per_1m_cny": 2.0,
+      "price_out_per_1m_cny": 8.0,
+      "usage_limit_cny": 0.0,
+      "daily_limit_cny": 20.0,
+      "monthly_limit_cny": 200.0,
+      "warn_pct": 80,
+      "hard_stop": true,
+      "max_tokens": 4096,
+      "timeout_sec": 120,
+      "max_doc_chars": 60000,
+      "system_prompt": "",
+      "fallback_agent_id": ""
+    },
+    "openai_compat_example": {
+      "display_name": "OpenAI-Compatible Provider (Example)",
+      "provider": "custom",
+      "transport": "openai_api",
+      "enabled": false,
+      "base_url": "https://api.example.com/v1",
+      "model": "your-model-id",
+      "api_key_env": "CUSTOM_API_KEY",
+      "price_in_per_1m_cny": 2.0,
+      "price_out_per_1m_cny": 8.0,
+      "usage_limit_cny": 0.0,
+      "daily_limit_cny": 0.0,
+      "monthly_limit_cny": 0.0,
+      "warn_pct": 80,
+      "hard_stop": true,
+      "max_tokens": 4096,
+      "timeout_sec": 120,
+      "max_doc_chars": 60000,
+      "system_prompt": "",
+      "fallback_agent_id": "deepseek_chat"
+    }
+  },
+  "tasks": {
+    "enabled": true,
+    "max_tasks_per_tick": 4,
+    "max_workers": 4,
+    "retry_delay_seconds": 0
+  },
+  "guards": {
+    "max_rounds": 0,
+    "api_max_rounds": 5,
+    "idle_wait_seconds": 5,
+    "idle_timeout_seconds": 120,
+    "cooldown_seconds": 8,
+    "activate_delay_seconds": 1.2,
+    "paste_delay_seconds": 0.8,
+    "focus_click_enabled": true,
+    "focus_x_ratio": 0.58,
+    "focus_bottom_offset": 80,
+    "restore_clipboard": true
+  },
+  "paths": {
+    "project_root": "~",
+    "output_dir": "output",
+    "signal_file": "signal/trigger.json",
+    "pause_file": "PAUSE",
+    "sessions_dir": "sessions",
+    "usage_db": "data/api_usage.db"
+  },
+  "roles": {
+    "build_primary": ["deepseek_chat"],
+    "audit_primary": ["deepseek_chat"],
+    "design_primary": ["deepseek_chat"],
+    "preprocess_primary": ["deepseek_chat"],
+    "emergency_fallback": "deepseek_chat"
+  }
+}

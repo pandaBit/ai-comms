@@ -1,0 +1,18 @@
+# AIComms 中继运行依赖
+#
+# 生产环境：当前 launchd 仍使用 macOS 自带 Python 3.9.6（/usr/bin/python3）。
+# 本机已并行安装 Homebrew Python 3.12.16：
+#   /opt/homebrew/bin/python3.12
+# 129 项离线测试已在 3.12.16 下全部通过；切换 launchd 需在维护窗口显式执行：
+#   AI_COMMS_PYTHON=/opt/homebrew/bin/python3.12 bash reload_services.sh
+# （切换会重启中继/看门狗，未获确认前不要执行。）
+# 经 AST 全量扫描，9 个运行模块仅使用 Python 标准库
+# （http.server / sqlite3 / urllib / subprocess / threading / fcntl / json 等），
+# 因此运行期无需 pip install 任何第三方包。
+#
+# 注意：fcntl 为 POSIX 专有模块，看门狗单实例锁只能在 macOS/Linux 运行，
+# Windows 原生 Python 不支持（Windows 侧请走 WSL 或去掉文件锁逻辑）。
+#
+# 升级 Python 或迁移到 Mac mini 后，建议执行：
+#   /usr/bin/python3 -m unittest discover -s tests -v
+# 确认 24 项离线测试全部通过再启动服务。

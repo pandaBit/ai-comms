@@ -1,0 +1,4 @@
+# 开发/测试依赖（运行中继本身不需要安装）
+# 测试基于标准库 unittest，也可零安装直接运行：
+#   python3 -m unittest discover -s tests -v
+pytest>=7.0

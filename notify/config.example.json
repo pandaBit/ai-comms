@@ -1,0 +1,87 @@
+{
+  "bind_host": "127.0.0.1",
+  "bind_port": 8721,
+  "db_path": "data/notify.db",
+  "bark": {
+    "enabled": false,
+    "key": "",
+    "server": "",
+    "group": "AI通知",
+    "level": "timeSensitive",
+    "sound": "alarm"
+  },
+  "imessage": {
+    "enabled": false,
+    "recipient": "",
+    "reply_handles": [],
+    "reply_prefixes": [
+      "#",
+      "＃",
+      "回:",
+      "回：",
+      "/r",
+      "@"
+    ],
+    "require_prefix": true,
+    "ignore_history_before_start": true,
+    "poll_sec": 3,
+    "read_enabled": false,
+    "db_path": "~/Library/Messages/chat.db"
+  },
+  "dispatch": {
+    "enabled": true,
+    "default_agent": "default_api",
+    "sticky_default": true,
+    "reply_channel": "imessage",
+    "timeout_sec": 120,
+    "max_reply_chars": 1500,
+    "extra_path": "",
+    "aliases": {
+      "default": "default_api"
+    },
+    "agents": {
+      "default_api": {
+        "display_name": "默认 API 节点",
+        "enabled": false,
+        "type": "openai_compatible",
+        "base_url": "YOUR_BASE_URL",
+        "api_key": "YOUR_API_KEY",
+        "model": "YOUR_MODEL",
+        "timeout_sec": 90,
+        "system_prompt": "你是用户的专属 AI 助手，请用简洁清晰的中文回复。"
+      }
+    },
+    "fallback_to_default_reply": true
+  },
+  "auth": {
+    "allow_localhost_without_token": true,
+    "require_token_for_remote": true
+  },
+  "limits": {
+    "daily_cap": 40,
+    "per_source_hourly": 60,
+    "dedup_window_sec": 43200
+  },
+  "checkers": {
+    "enabled": false,
+    "interval_sec": 900,
+    "docs_root": "",
+    "code_root": "",
+    "audit_wait_hours": 2,
+    "relay_stale_hours": 12,
+    "git_dirty_hours": 6
+  },
+  "token": "",
+  "public_base_url": "",
+  "steward": {
+    "enabled": false,
+    "model_agent_id": "default_api",
+    "system_prompt": "你是用户的个人消息管家，请用简洁清晰的中文回复。",
+    "group_system_prompt": "你是群聊中的 AI 助手，请用简洁友好的中文回复。",
+    "proxy_forward_enabled": true,
+    "auto_reply_enabled": true,
+    "sync_app_to_imessage": false,
+    "auto_memory_enabled": true,
+    "recent_forward_window": 8
+  }
+}
