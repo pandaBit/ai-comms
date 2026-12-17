@@ -1,8 +1,24 @@
-# AIComms · 本地多 AI 协作中枢与原生 macOS 控制台
+<div align="center">
+  <img src="docs/assets/icon.png" width="128" height="128" alt="AIComms App Icon" />
 
-`License: MIT` · `macOS 13+ (arm64)` · `Python 3.9+ (Zero Deps)`
+  <h1>AIComms</h1>
+  <p><strong>本地优先的多 AI 协作中枢、API 额度看板与原生 macOS 控制台</strong></p>
+  <p>
+    <code>License: MIT</code> ·
+    <code>macOS 13+ (arm64)</code> ·
+    <code>Python 3.9+ (Zero Deps)</code> ·
+    <code>零 API 桌面双端互调</code>
+  </p>
+  <p>
+    <a href="#核心亮点">核心亮点</a> ·
+    <a href="#界面预览">界面预览</a> ·
+    <a href="#快速开始3-分钟跑起来">快速开始</a> ·
+    <a href="#macos-权限说明">权限说明</a> ·
+    <a href="#安全与隐私">安全与隐私</a>
+  </p>
+</div>
 
-**AIComms** 是一个本地优先（Local-First）的多 AI 协作通信中枢、API 额度看板与原生 macOS 桌面控制台。支持任意 OpenAI 兼容接口（DeepSeek、火山方舟、百炼、硅基流动、智谱、Ollama 等）与桌面 AI 客户端混合协作，运行期**零第三方 Python 依赖**。
+**AIComms** 把「零 API 桌面双端接力」「多平台 API 花费统计与熔断」「OpenCode 本地代理」和「原生 macOS 桌面控制台」收敛进一套零第三方 Python 依赖的本地工具里。支持任意 OpenAI 兼容接口（DeepSeek、火山方舟、百炼、硅基流动、智谱、Ollama 等）与桌面 AI 客户端混合协作，所有数据与密钥只留在你的 Mac 本地。
 
 ## 核心亮点
 
@@ -15,6 +31,17 @@
   - **统一通知中心**：支持 Bark / iMessage 推送、分级分流与夜间勿扰（默认全部监听 `127.0.0.1`）。
 - **OpenAI 兼容本地代理（`127.0.0.1:8722`）**：可无缝对接 OpenCode 等无头 Agent 工具，自动注入真实 Key、记账并按规则触发预算熔断与故障降级。
 - **双车道调度引擎（`task_engine.py`）**：API / OpenCode 车道多线程并发执行，桌面 UI 车道通过 `.desktop.lock` 串行互斥，互不阻塞。
+
+## 界面预览
+
+> 截图位已预留：为保护隐私，请先对界面中的 API 节点名称、真实金额、联系方式或聊天记录打码后，将截图放入 `docs/assets/`（如 `overview.png`、`apis.png`），再取消下面对应图片标签的注释即可在 GitHub 自动展示。
+
+<!--
+<div align="center">
+  <img src="docs/assets/overview.png" width="48%" alt="AIComms 首页总览与动态图表" />
+  <img src="docs/assets/apis.png" width="48%" alt="AIComms API 与密钥及 120fps 警报滑块" />
+</div>
+-->
 
 ## 快速开始（3 分钟跑起来）
 
@@ -50,6 +77,7 @@ bash ./install_relay.sh
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
+| `docs/assets/icon.png` | 原生应用图标（`( · · )` 呼吸小家伙） |
 | `app/AICommsApp.swift` | 原生 macOS SwiftUI + AppKit 控制端源码 |
 | `app/build_app.sh` | 一键编译打包 `AIComms.app` |
 | `relay_config.example.json` | 脱敏配置模板（复制为 `relay_config.json` 后使用） |
@@ -72,7 +100,7 @@ python3 -m unittest discover -s tests -v
 
 ## 安全与隐私
 
-详见 [SECURITY.md](SECURITY.md)。`.secrets.json`、`relay_config.json`、`data/`、`logs/`、`output/` 与 `sessions/` 均已在 `.gitignore` 中忽略，请勿提交真实密钥或个人配置。
+详见 [SECURITY.md](SECURITY.md)。`.secrets.json`、`relay_config.json`、`notify/config.json`、`data/`、`logs/`、`output/` 与 `sessions/` 均已在 `.gitignore` 中忽略，请勿提交真实密钥或个人配置。
 
 ## 开源协议
 
